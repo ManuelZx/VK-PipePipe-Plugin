@@ -2,16 +2,16 @@
 package com.example.myservice;
 
 import org.schabi.newpipe.extractor.StreamingService;
+import org.schabi.newpipe.extractor.MediaFormat;
 import org.schabi.newpipe.extractor.downloader.Downloader;
 import org.schabi.newpipe.extractor.downloader.Response;
 import org.schabi.newpipe.extractor.exceptions.ExtractionException;
-import org.schabi.newpipe.extractor.exceptions.ParsingException;
 import org.schabi.newpipe.extractor.linkhandler.LinkHandler;
 import org.schabi.newpipe.extractor.stream.StreamExtractor;
 import org.schabi.newpipe.extractor.stream.StreamType;
 import org.schabi.newpipe.extractor.stream.VideoStream;
 import org.schabi.newpipe.extractor.stream.AudioStream;
-import org.schabi.newpipe.extractor.MediaFormat;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,8 +32,7 @@ public final class VKStreamExtractor extends StreamExtractor {
     public void onFetchPage(final Downloader downloader)
             throws IOException, ExtractionException {
 
-        final String[] ids =
-                VKApi.extractVideoIds(getId());
+        final String[] ids = VKApi.extractVideoIds(getId());
 
         embedUrl = VKApi.buildEmbedUrl(ids[0], ids[1]);
 
@@ -106,16 +105,17 @@ public final class VKStreamExtractor extends StreamExtractor {
 
         return streams;
     }
-        @Override
+
+    @Override
     public List<AudioStream> getAudioStreams() {
         return Collections.emptyList();
     }
 
     @Override
-public List<VideoStream> getVideoOnlyStreams() {
-    return Collections.emptyList();
-}
-    
+    public List<VideoStream> getVideoOnlyStreams() {
+        return Collections.emptyList();
+    }
+
     @Override
     public StreamType getStreamType() {
         return StreamType.VIDEO_STREAM;
@@ -126,4 +126,3 @@ public List<VideoStream> getVideoOnlyStreams() {
         return videoData.duration;
     }
 }
-
