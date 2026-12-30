@@ -10,9 +10,9 @@ import java.util.regex.Pattern;
 public final class VKLinkHandlerFactory extends LinkHandlerFactory {
 
     private static final Pattern VIDEO_PATTERN = Pattern.compile(
-        "^https?://(?:www\\.|m\\.)?(?:vk\\.com|vk\\.ru)/video(-?\\d+_\\d+)(?:[/?#].*)?$",
-        Pattern.CASE_INSENSITIVE
-    );
+    "^https?://(?:www\\.|m\\.)?(?:vk\\.com|vk\\.ru|vkvideo\\.ru)/video(-?\\d+_\\d+)(?:[/?#].*)?$",
+    Pattern.CASE_INSENSITIVE
+);
 
     @Override
     public String getId(final String url) throws ParsingException {
