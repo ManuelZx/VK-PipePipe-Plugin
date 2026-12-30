@@ -39,6 +39,30 @@ jobs:
           ./gradlew :tools:genKey -PpluginSigningKey="$RUNNER_TEMP/ci.key"
           ./gradlew :tools:index -PpluginSigningKey="$RUNNER_TEMP/ci.key"
 
+      - name: Revoke crashing VK plugin
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("build/repo/index.json")
+          data = json.loads(path.read_text())
+
+          revoked = data.get("revoked", [])
+          revoked = [
+              item for item in revoked
+              if item.get("pluginId") != "com.manuelzx.vk"
+          ]
+
+          revoked.append({
+              "pluginId": "com.manuelzx.vk",
+              "reason": "Temporarily disabled while investigating startup crashes."
+          })
+
+          data["revoked"] = revoked
+          path.write_text(json.dumps(data, indent=2) + "\n")
+          PY
+
       - name: Upload plugin repository
         uses: actions/upload-artifact@v4
         with:
