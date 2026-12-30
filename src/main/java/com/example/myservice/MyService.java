@@ -111,9 +111,9 @@ public LinkHandlerFactory getStreamLHFactory() {
     }
 
     @Override
-    public StreamExtractor getStreamExtractor(final LinkHandler linkHandler)
-            throws ExtractionException {
-        throw new UnsupportedOperationException("TODO");
+public StreamExtractor getStreamExtractor(final LinkHandler linkHandler)
+        throws ExtractionException {
+    return new VKStreamExtractor(this, linkHandler);
     }
 
     @Override
