@@ -32,7 +32,7 @@ public class MyService extends StreamingService {
     private final PluginPreferences preferences;
 
     public MyService(final int id, final PluginPreferences preferences) {
-        super(id, "MyService", singletonList(VIDEO));
+        super(id, "VK", asList(AUDIO, VIDEO));
         this.preferences = preferences;
     }
 
