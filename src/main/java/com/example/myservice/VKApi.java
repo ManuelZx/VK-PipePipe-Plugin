@@ -2,9 +2,9 @@
 package com.example.myservice;
 
 import com.grack.nanojson.JsonParser;
+import com.grack.nanojson.JsonParserException;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,8 +17,10 @@ public final class VKApi {
             "https://vkvideo.ru/video_ext.php";
 
     private static final Pattern VIDEO_ID_PATTERN =
-            Pattern.compile("(?:video)?(-?\\d+)_(\\d+)(?:_([0-9a-f]+))?",
-                    Pattern.CASE_INSENSITIVE);
+            Pattern.compile(
+                    "(?:video)?(-?\\d+)_(\\d+)(?:_([0-9a-f]+))?",
+                    Pattern.CASE_INSENSITIVE
+            );
 
     private static final Pattern PLAYER_PARAMS_PATTERN =
             Pattern.compile(
@@ -40,8 +42,7 @@ public final class VKApi {
     public static String[] extractVideoIds(final String input)
             throws ParsingException {
 
-        final Matcher matcher =
-                VIDEO_ID_PATTERN.matcher(input);
+        final Matcher matcher = VIDEO_ID_PATTERN.matcher(input);
 
         if (!matcher.find()) {
             throw new ParsingException(
@@ -59,15 +60,13 @@ public final class VKApi {
     public static VideoData parsePage(final String html)
             throws ParsingException {
 
-        final VideoData prefetched =
-                parsePrefetch(html);
+        final VideoData prefetched = parsePrefetch(html);
 
         if (prefetched != null) {
             return prefetched;
         }
 
-        final VideoData legacy =
-                parsePlayerParams(html);
+        final VideoData legacy = parsePlayerParams(html);
 
         if (legacy != null) {
             return legacy;
@@ -101,8 +100,7 @@ public final class VKApi {
         }
 
         try {
-            final Object parsed =
-                    JsonParser.any().from(json);
+            final Object parsed = JsonParser.any().from(json);
 
             if (!(parsed instanceof List)) {
                 return null;
@@ -114,8 +112,7 @@ public final class VKApi {
                 final Map<?, ?> entryMap = asMap(entry);
 
                 if (entryMap == null
-                        || !"video.get".equals(
-                                entryMap.get("method"))) {
+                        || !"video.get".equals(entryMap.get("method"))) {
                     continue;
                 }
 
@@ -126,27 +123,23 @@ public final class VKApi {
                     continue;
                 }
 
-                final List<?> items =
-                        asList(response.get("items"));
+                final List<?> items = asList(response.get("items"));
 
                 if (items == null || items.isEmpty()) {
                     continue;
                 }
 
-                return createVideoData(
-                        asMap(items.get(0))
-                );
+                return createVideoData(asMap(items.get(0)));
             }
 
-        } catch (RuntimeException ignored) {
+        } catch (JsonParserException | RuntimeException ignored) {
             return null;
         }
 
         return null;
     }
 
-    private static VideoData parsePlayerParams(
-            final String html) {
+    private static VideoData parsePlayerParams(final String html) {
 
         final Matcher matcher =
                 PLAYER_PARAMS_PATTERN.matcher(html);
@@ -183,9 +176,7 @@ public final class VKApi {
             final Map<String, String> files =
                     new LinkedHashMap<>();
 
-            for (final Map.Entry<?, ?> entry
-                    : source.entrySet()) {
-
+            for (final Map.Entry<?, ?> entry : source.entrySet()) {
                 if (entry.getKey() instanceof String
                         && entry.getValue() instanceof String) {
 
@@ -211,20 +202,18 @@ public final class VKApi {
                     poster
             );
 
-        } catch (RuntimeException ignored) {
+        } catch (JsonParserException | RuntimeException ignored) {
             return null;
         }
     }
 
-    private static VideoData createVideoData(
-            final Map<?, ?> item) {
+    private static VideoData createVideoData(final Map<?, ?> item) {
 
         if (item == null) {
             return null;
         }
 
-        final Map<?, ?> rawFiles =
-                asMap(item.get("files"));
+        final Map<?, ?> rawFiles = asMap(item.get("files"));
 
         if (rawFiles == null) {
             return null;
@@ -233,9 +222,7 @@ public final class VKApi {
         final Map<String, String> files =
                 new LinkedHashMap<>();
 
-        for (final Map.Entry<?, ?> entry
-                : rawFiles.entrySet()) {
-
+        for (final Map.Entry<?, ?> entry : rawFiles.entrySet()) {
             if (entry.getKey() instanceof String
                     && entry.getValue() instanceof String) {
 
@@ -248,8 +235,7 @@ public final class VKApi {
 
         String poster = null;
 
-        final List<?> images =
-                asList(item.get("image"));
+        final List<?> images = asList(item.get("image"));
 
         if (images != null) {
             int largestWidth = -1;
@@ -322,18 +308,15 @@ public final class VKApi {
     }
 
     private static Map<?, ?> asMap(final Object value) {
-        return value instanceof Map
-                ? (Map<?, ?>) value : null;
+        return value instanceof Map ? (Map<?, ?>) value : null;
     }
 
     private static List<?> asList(final Object value) {
-        return value instanceof List
-                ? (List<?>) value : null;
+        return value instanceof List ? (List<?>) value : null;
     }
 
     private static String stringValue(final Object value) {
-        return value instanceof String
-                ? (String) value : null;
+        return value instanceof String ? (String) value : null;
     }
 
     private static int integerValue(final Object value) {
@@ -380,4 +363,3 @@ public final class VKApi {
         }
     }
 }
-
