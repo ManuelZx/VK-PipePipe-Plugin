@@ -106,6 +106,10 @@ public final class VKStreamExtractor extends StreamExtractor {
 
         return streams;
     }
+        @Override
+    public List<AudioStream> getAudioStreams() {
+        return Collections.emptyList();
+    }
 
     @Override
 public List<VideoStream> getVideoOnlyStreams() {
