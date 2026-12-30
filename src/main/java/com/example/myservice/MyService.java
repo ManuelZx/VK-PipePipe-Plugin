@@ -43,9 +43,9 @@ public class MyService extends StreamingService {
     }
 
     @Override
-    public LinkHandlerFactory getStreamLHFactory() {
-        throw new UnsupportedOperationException("TODO");
-    }
+public LinkHandlerFactory getStreamLHFactory() {
+    return new VKLinkHandlerFactory();
+}
 
     @Override
     public ListLinkHandlerFactory getChannelLHFactory() {
