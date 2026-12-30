@@ -8,5 +8,14 @@
   "author": "Manuel Zx",
   "entryClass": "com.example.myservice.MyServicePlugin",
   "issueUrl": "https://github.com/ManuelZx/VK-PipePipe-Plugin/issues",
-  "description": "VK video and audio streaming plugin for PipePipe."
+  "description": "VK video and audio streaming plugin for PipePipe.",
+  "settings": [
+    {
+      "key": "base_url",
+      "type": "string",
+      "title": "Base URL",
+      "summary": "VK website address",
+      "default": "https://vk.com"
+    }
+  ]
 }
