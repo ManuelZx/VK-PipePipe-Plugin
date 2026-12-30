@@ -38,7 +38,8 @@ jobs:
         run: |
           ./gradlew :tools:genKey -PpluginSigningKey="$RUNNER_TEMP/ci.key"
           ./gradlew :tools:index -PpluginSigningKey="$RUNNER_TEMP/ci.key"
-                - name: Revoke crashing VK plugin
+
+      - name: Revoke crashing VK plugin
         run: |
           python3 - <<'PY'
           import json
