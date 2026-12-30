@@ -1,21 +1,12 @@
+
 {
-  "pluginId": "com.example.myservice",
-  "name": "MyService",
+  "pluginId": "com.manuelzx.vk",
+  "name": "VK",
   "versionCode": 1,
   "versionName": "1.0.0",
   "apiVersion": "1.3",
-  "author": "Your Name",
+  "author": "Manuel Zx",
   "entryClass": "com.example.myservice.MyServicePlugin",
-  "issueUrl": "https://github.com/you/myservice/issues",
-  "description": "Describe what this service provides.",
-  "icon": "icon.png",
-  "settings": [
-    {
-      "key": "base_url",
-      "type": "string",
-      "title": "Base URL",
-      "summary": "Override the site used by this service",
-      "default": "https://example.com"
-    }
-  ]
+  "issueUrl": "https://github.com/ManuelZx/VK-PipePipe-Plugin/issues",
+  "description": "VK video and audio streaming plugin for PipePipe."
 }
