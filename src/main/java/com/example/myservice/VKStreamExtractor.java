@@ -10,8 +10,7 @@ import org.schabi.newpipe.extractor.linkhandler.LinkHandler;
 import org.schabi.newpipe.extractor.stream.StreamExtractor;
 import org.schabi.newpipe.extractor.stream.StreamType;
 import org.schabi.newpipe.extractor.stream.VideoStream;
-import org.schabi.newpipe.extractor.stream.MediaFormat;
-
+import org.schabi.newpipe.extractor.MediaFormat;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
