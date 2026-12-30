@@ -27,7 +27,7 @@ public final class VKLinkHandlerFactory extends LinkHandlerFactory {
 
     @Override
     public String getUrl(final String id) {
-        return "https://vk.com/video" + id;
+        return "https://vkvideo.ru/video" + id;
     }
 
     @Override
